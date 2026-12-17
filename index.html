@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101512">
+  <meta name="description" content="Sana özel beslenme, fitness ve yaşam koçu.">
+  <title>FORMA — Kişisel yaşam koçun</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="FORMA ana sayfa" data-home>
+        <span class="brand-mark">F</span><span>forma<span class="brand-dot">.</span></span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Görünümü değiştir">◐</button>
+        <button class="avatar" id="profileButton" aria-label="Profil">B</button>
+      </div>
+    </header>
+
+    <main id="appMain">
+      <section id="onboarding" class="onboarding-view">
+        <div class="onboarding-intro">
+          <div class="eyebrow"><span class="pulse"></span> SANA ÖZEL BİR BAŞLANGIÇ</div>
+          <h1>Değişim,<br><em>seni tanımakla</em> başlar.</h1>
+          <p>Hedeflerini, damak tadını ve günlük hayatını öğrenelim. Sana uyan bir planı birlikte oluşturalım.</p>
+          <div class="step-indicator"><span id="stepLabel">01 / 04</span><div class="step-track"><i id="stepProgress"></i></div></div>
+        </div>
+
+        <div class="onboard-card" id="stepContent">
+          <div class="step-kicker">01 — SENİ TANIYALIM</div>
+          <h2>Önce temel bilgiler.</h2>
+          <p class="muted">Bunlar sana uygun ve gerçekçi hedefler oluşturmamıza yardımcı olacak.</p>
+          <div class="form-grid">
+            <label>Adın<input id="nameInput" type="text" placeholder="Nasıl hitap edelim?"></label>
+            <label>Yaşın<input id="ageInput" type="number" min="16" max="100" placeholder="Örn. 28"></label>
+            <label>Boyun (cm)<input id="heightInput" type="number" min="100" max="230" placeholder="Örn. 175"></label>
+            <label>Mevcut kilon (kg)<input id="weightInput" type="number" min="30" max="300" step="0.1" placeholder="Örn. 82"></label>
+            <label>Hedef kilon (kg)<input id="goalWeightInput" type="number" min="30" max="300" step="0.1" placeholder="Örn. 75"></label>
+            <label>Yaşadığın ülke<select id="countryInput"><option value="Germany">Almanya</option><option value="Türkiye">Türkiye</option><option value="Other">Diğer</option></select></label>
+          </div>
+          <div class="onboard-actions"><button class="btn btn-primary" id="nextStep">Devam et <span>→</span></button></div>
+        </div>
+        <div class="onboarding-foot"><span>✦</span> Bilgilerin senin kontrolünde. İstediğin zaman değiştirebilirsin.</div>
+      </section>
+
+      <section id="mainApp" class="main-view hidden">
+        <section class="welcome-row">
+          <div><div class="eyebrow">BUGÜNÜN SENİN</div><h1>Merhaba, <span id="welcomeName">Bilal</span> <span class="wave">✦</span></h1><p class="muted">Küçük adımlar, büyük değişimler.</p></div>
+          <div class="date-pill" id="todayDate"></div>
+        </section>
+
+        <section class="hero-panel">
+          <div class="hero-copy"><div class="eyebrow light">GÜNLÜK ÖZET</div><h2>Bugün kendin<br>için ne yaptın?</h2><p>Planına göz at, bir sonraki adımını seç.</p><button class="btn btn-light" data-tab="nutrition">Gününü planla <span>→</span></button></div>
+          <div class="hero-art"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-figure">✳</div><div class="hero-caption">YOUR<br>PACE.</div></div>
+        </section>
+
+        <section class="metric-grid">
+          <article class="metric-card calories-card"><div class="metric-top"><span>Kalori hedefi</span><span class="metric-icon">◒</span></div><div class="metric-value"><strong id="calorieCount">0</strong><small> / 2.200 kcal</small></div><div class="progress"><i id="calorieProgress"></i></div><div class="metric-foot"><span id="calorieRemaining">2.200 kcal kaldı</span><span>Bugün</span></div></article>
+          <article class="metric-card water-card"><div class="metric-top"><span>Su takibi</span><span class="metric-icon">⌁</span></div><div class="metric-value"><strong id="waterCount">0,0</strong><small> / 2,5 L</small></div><div class="progress"><i id="waterProgress"></i></div><div class="metric-foot"><button id="addWater" class="text-action">+ 250 ml ekle</button><span>Hidrasyon</span></div></article>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading"><div><div class="eyebrow">SANA ÖZEL</div><h2>Bugünün planı</h2></div><button class="link-button" data-tab="nutrition">Tümünü gör ↗</button></div>
+          <div class="meal-list" id="todayMeals">
+            <article class="meal-row"><img src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=240&q=80" alt="Yoğurt ve meyve"><div class="meal-info"><span class="meal-type">KAHVALTI</span><strong>Yoğurt, yulaf & meyve</strong><small>420 kcal · 24 g protein</small></div><span class="meal-status">○</span></article>
+            <article class="meal-row"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=240&q=80" alt="Sağlıklı öğle yemeği"><div class="meal-info"><span class="meal-type">ÖĞLE</span><strong>Tavuklu renkli bowl</strong><small>560 kcal · 42 g protein</small></div><span class="meal-status">○</span></article>
+            <article class="meal-row"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=240&q=80" alt="Akşam yemeği"><div class="meal-info"><span class="meal-type">AKŞAM</span><strong>Izgara tabak & bulgur</strong><small>640 kcal · 38 g protein</small></div><span class="meal-status">○</span></article>
+          </div>
+        </section>
+
+        <section class="coach-banner">
+          <div class="coach-avatar">✳</div><div><div class="eyebrow">FORMA AI KOÇ</div><strong>Bugün nasıl yardımcı olabilirim?</strong><p>Planını değiştirebilir, yemek sorabilir veya motivasyon alabilirsin.</p></div><button class="round-arrow" data-tab="coach">↗</button>
+        </section>
+      </section>
+
+      <section id="discoverView" class="page-view hidden">
+        <div class="page-heading"><div class="eyebrow">TERCİHLERİNİ KEŞFET</div><h1>Ne yemeyi <em>seversin?</em></h1><p class="muted">Kartları kaydır veya seçim yapmak için dokun. Tercihlerin önerilerini şekillendirecek.</p></div>
+        <div class="swipe-wrap">
+          <div class="swipe-card" id="swipeCard">
+            <img id="swipeImage" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900&q=85" alt="Yemek önerisi">
+            <div class="swipe-shade"></div><div class="swipe-label" id="swipeLabel"></div>
+            <div class="swipe-content"><span class="food-category" id="foodCategory">BOWL</span><h2 id="foodName">Renkli sebze bowl</h2><p id="foodDescription">Taze, dengeli ve doyurucu.</p></div>
+          </div>
+          <div class="swipe-controls"><button class="swipe-choice dislike" id="dislikeBtn" aria-label="Beğenmedim">×</button><button class="swipe-choice save" id="saveBtn" aria-label="Sonra dene">☆</button><button class="swipe-choice like" id="likeBtn" aria-label="Beğendim">♥</button></div>
+          <div class="swipe-hint">← Sevmiyorum <span>Denemek isterim</span> Beğeniyorum →</div>
+          <div class="swipe-counter" id="swipeCounter">01 / 08</div>
+        </div>
+      </section>
+
+      <section id="nutritionView" class="page-view hidden">
+        <div class="page-heading"><div class="eyebrow">BESLENME</div><h1>İyi beslen, <em>iyi hisset.</em></h1><p class="muted">Günlük öğünlerini takip et ve sana uygun tarifleri keşfet.</p></div>
+        <div class="nutrition-summary"><div><span>Günlük hedef</span><strong>2.200 <small>kcal</small></strong><p>Protein 140 g · Karbonhidrat 220 g · Yağ 70 g</p></div><div class="ring"><span>0%</span></div></div>
+        <div class="section-heading"><div><div class="eyebrow">BUGÜN</div><h2>Öğünlerin</h2></div><button class="btn btn-small btn-outline" id="addMealButton">+ Öğün ekle</button></div>
+        <div class="meal-list" id="nutritionMeals"></div>
+        <div class="section-heading recipe-heading"><div><div class="eyebrow">İLHAM AL</div><h2>Tarif keşfet</h2></div><button class="link-button" data-tab="discover">Tercihleri düzenle ↗</button></div>
+        <div class="recipe-grid">
+          <article class="recipe-card"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=85" alt="Akdeniz salatası"><div><span>20 DK · 390 KCAL</span><strong>Akdeniz kasesi</strong><small>Kolay · Öğle</small></div></article>
+          <article class="recipe-card"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=85" alt="Dengeli yemek"><div><span>30 DK · 520 KCAL</span><strong>Protein tabağı</strong><small>Orta · Akşam</small></div></article>
+        </div>
+      </section>
+
+      <section id="trainingView" class="page-view hidden">
+        <div class="page-heading"><div class="eyebrow">HAREKET</div><h1>Gücünü <em>keşfet.</em></h1><p class="muted">Seviyene ve ekipmanlarına göre antrenmanını oluştur.</p></div>
+        <div class="workout-feature"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1000&q=85" alt="Spor salonu"><div class="workout-overlay"><span>BUGÜNÜN ÖNERİSİ</span><h2>Tüm vücut<br>kuvvet antrenmanı</h2><p>35 dk · Başlangıç seviyesi</p><button class="btn btn-light" id="startWorkout">Antrenmanı başlat →</button></div></div>
+        <div class="section-heading"><div><div class="eyebrow">PROGRAMIN</div><h2>Hareket listesi</h2></div><span class="muted small">3 hareket</span></div>
+        <div class="exercise-list"><div class="exercise"><span class="exercise-number">01</span><div><strong>Squat</strong><small>Bacak & kalça · 3 × 12</small></div><span>›</span></div><div class="exercise"><span class="exercise-number">02</span><div><strong>Şınav</strong><small>Göğüs & kol · 3 × 10</small></div><span>›</span></div><div class="exercise"><span class="exercise-number">03</span><div><strong>Plank</strong><small>Merkez bölge · 3 × 30 sn</small></div><span>›</span></div></div>
+      </section>
+
+      <section id="coachView" class="page-view hidden">
+        <div class="page-heading"><div class="eyebrow">KİŞİSEL ASİSTANIN</div><h1>Merhaba, ben <em>Forma.</em></h1><p class="muted">Hedeflerin hakkında konuşalım. Sana nasıl yardımcı olabilirim?</p></div>
+        <div class="chat-shell"><div class="chat-messages" id="chatMessages"><div class="chat-message assistant">Selam! Bugün beslenme planın, antrenmanın veya hedeflerin hakkında konuşabiliriz. Nereden başlayalım?</div></div><div class="suggestions"><button>Bugünkü planımı göster</button><button>Kolay bir akşam yemeği öner</button><button>Motivasyona ihtiyacım var</button></div><form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Forma'ya bir şey sor..." autocomplete="off"><button type="submit" aria-label="Gönder">↑</button></form><p class="demo-note">Ön izleme modu: AI sohbet bağlantısı henüz etkin değil.</p></div>
+      </section>
+
+      <section id="profileView" class="page-view hidden">
+        <div class="page-heading"><div class="eyebrow">HESABIN</div><h1>Senin <em>yolculuğun.</em></h1></div>
+        <div class="profile-card"><div class="profile-avatar" id="profileAvatar">B</div><div><h2 id="profileName">Kullanıcı</h2><p class="muted">FORMA üyesi</p></div><button class="btn btn-small btn-outline" id="editProfile">Düzenle</button></div>
+        <div class="profile-stats"><div><span>Mevcut kilo</span><strong id="profileWeight">— kg</strong></div><div><span>Hedef kilo</span><strong id="profileGoal">— kg</strong></div><div><span>Boy</span><strong id="profileHeight">— cm</strong></div></div>
+        <div class="settings-list"><button id="restartOnboarding">Kişisel bilgileri güncelle <span>›</span></button><button id="resetData">Demo verilerini sıfırla <span>›</span></button></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="Ana navigasyon">
+      <button class="nav-item active" data-tab="home"><span>⌂</span><small>Ana sayfa</small></button>
+      <button class="nav-item" data-tab="discover"><span>✳</span><small>Keşfet</small></button>
+      <button class="nav-item" data-tab="nutrition"><span>◉</span><small>Beslenme</small></button>
+      <button class="nav-item" data-tab="training"><span>↗</span><small>Antrenman</small></button>
+      <button class="nav-item" data-tab="coach"><span>✧</span><small>AI Koç</small></button>
+    </nav>
+  </div>
+
+  <dialog id="mealDialog" class="modal">
+    <form method="dialog" id="mealForm"><div class="modal-top"><span class="eyebrow">YENİ KAYIT</span><button class="close-modal" aria-label="Kapat">×</button></div><h2>Ne yedin?</h2><label>Öğün adı<input id="mealName" required placeholder="Örn. Tavuklu salata"></label><div class="form-grid two"><label>Kalori<input id="mealCalories" type="number" min="0" required placeholder="450"></label><label>Protein (g)<input id="mealProtein" type="number" min="0" placeholder="30"></label></div><button class="btn btn-primary full" type="submit">Öğünü kaydet</button></form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
